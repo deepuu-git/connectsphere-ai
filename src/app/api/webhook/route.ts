@@ -31,6 +31,15 @@ export async function POST(req: NextRequest) {
     const payload = JSON.parse(body);
     console.log("WEBHOOK:", payload.type);
 
+    if (payload.type === "call.closed_caption") {
+        console.log(
+            "CAPTION:",
+            payload.closed_caption.speaker_id,
+            "->",
+            payload.closed_caption.text
+        );
+    }
+
     if (payload.type === "call.session_started") {
         const event = payload as CallSessionStartedEvent;
         const meetingId = event.call.custom?.meetingId;
