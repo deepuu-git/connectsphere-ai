@@ -13,13 +13,19 @@ export const CallUI = ({ meetingName }: Props) => {
     const call = useCall();
     const [show, setShow] = useState<"lobby" | "call" | "ended">("lobby");
 
-    const handleJoin = async () => {
-        if (!call) return;
+   const handleJoin = async () => {
+    if (!call) return;
 
+    try {
+        console.log("Joining call...");
         await call.join();
+        console.log("Call joined successfully!");
 
         setShow("call");
-    };
+    } catch (error) {
+        console.error("CALL JOIN ERROR:", error);
+    }
+};
 
     const handleLeave = () => {
         if (!call) return;
