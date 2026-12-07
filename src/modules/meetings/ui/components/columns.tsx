@@ -1,8 +1,6 @@
 "use client"
 
 import { format } from "date-fns";
-import humanizeDuration from "humanize-duration";
-
 import { ColumnDef } from "@tanstack/react-table"
 import { MeetingGetMany } from "../../types"
 import { GeneratedAvatar } from "@/components/generated-avatar"
@@ -16,16 +14,8 @@ import {
     LoaderIcon,
  } from "lucide-react"
 
-import { cn } from "@/lib/utils";
+import { cn, formatDuration  } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge"
-
-function formatDuration(second: number) {
-    return humanizeDuration(second * 1000, {
-        largest: 1,
-        round: true,
-        units: ["h", "m", "s"],
-    });
-};
 
 const statusIconMap = {
     upcoming: ClockArrowUpIcon,
@@ -105,7 +95,6 @@ export const columns: ColumnDef<MeetingGetMany[number]>[] = [
             >
                 <ClockFadingIcon className="text-blue-700" />
                 {row.original.duration ? formatDuration(row.original.duration) : "No duration"}
-
             </Badge>
         )
             
