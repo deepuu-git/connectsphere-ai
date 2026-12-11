@@ -69,13 +69,18 @@ export const MeetingForm = ({
                 trpc.meetings.getMany.queryOptions({}),
             );
 
-           // TODO: Invalidate free tier usage
+            await queryClient.invalidateQueries(
+                trpc.premium.getFreeUsage.queryOptions(),
+            );
+
             onSuccess?.(data.id);
           },
           onError: (error) => {
             toast.error(error.message);
 
-            //TODO: Check if error code is "FORBIDDEN", redirect to "/upgrade"
+            if (error.data?.code === "FORBIDDEN") {
+                router.push("/upgrade");
+            }
           },
        }),
     );
@@ -96,8 +101,6 @@ export const MeetingForm = ({
           },
             onError: (error) => {
               toast.error(error.message);
-
-              //TODO: Check if error code is "FORBIDDEN", redirect to "/upgrade"
             },
        }),
     );
