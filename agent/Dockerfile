@@ -11,6 +11,8 @@ RUN uv sync --frozen --no-install-project --no-dev
 COPY . .
 RUN uv sync --frozen --no-dev && chown -R app:app /app
 
+ENV UV_CACHE_DIR=/tmp/uv-cache
+
 USER app
 
 EXPOSE 8000
