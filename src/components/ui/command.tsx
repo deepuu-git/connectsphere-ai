@@ -16,7 +16,6 @@ import {
 
 import {
     Drawer,
-    DrawerContent,
     DrawerHeader,
     DrawerTitle,
     DrawerDescription,
