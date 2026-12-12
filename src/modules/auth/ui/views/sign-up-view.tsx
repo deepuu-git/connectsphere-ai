@@ -1,7 +1,6 @@
 "use client";
 
-
-import { email, z } from "zod";
+import { z } from "zod";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
